@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width,initial-scale=1">
+<title>AISAIK - KELVIN TECH</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial;background:#eef2ff;
+margin:0;padding:8px 8px 95px;
+text-align:center}
+.card{background:#fff;padding:18px 14px;
+margin:12px auto;max-width:700px;
+border-radius:18px}
+.hero{background:#003da5;color:#fff;
+padding:18px 12px;margin:8px auto;
+max-width:700px;border-radius:18px;
+position:relative}
+.hero h1{font-size:26px;margin:4px}
+.logo{width:105px;height:105px;
+background:#fff;border-radius:50%;
+margin:auto;display:flex;align-items:center;
+justify-content:center;font-size:52px}
+.logout{position:absolute;right:10px;
+top:10px;background:red;padding:9px 13px;
+font-size:14px;width:auto}
+.roleBadge{background:#fff;color:#003da5;
+padding:6px 12px;border-radius:20px;
+font-weight:bold}
+input,select,textarea{width:100%;
+padding:16px;margin:7px 0;font-size:18px;
+border:1.5px solid #999;border-radius:12px;
+text-align:center}
+button{padding:16px;margin:6px 0;
+font-size:18px;font-weight:bold;border:0;
+border-radius:12px;color:#fff;width:100%}
+.b-blue{background:#003da5}
+.b-orange{background:#f59e0b}
+.b-green{background:#16a34a}
+.b-red{background:#dc2626}
+.b-purple{background:#7c3aed}
+.b-black{background:#111827}
+.b-teal{background:#0f766e}
+.hidden{display:none}
+</style>
+</head>
+<body><style>
+.tabs{position:fixed;left:0;right:0;
+bottom:0;background:#fff;z-index:99;
+display:flex;padding:6px}
+.tabs button{flex:1;width:auto;margin:3px;
+padding:13px 2px;font-size:12px}
+.badge{background:#fde68a;padding:6px 10px;
+border-radius:20px;margin:3px;
+display:inline-block;font-weight:bold;
+font-size:14px}
+.bigMsg{font-size:26px;font-weight:900;
+margin:16px 0}
+.stats{display:grid;
+grid-template-columns:1fr 1fr;gap:10px;
+max-width:700px;margin:12px auto}
+.stat{background:#fff;padding:18px 6px;
+border-radius:16px}
+.stat b{font-size:32px;display:block}
+.popStat{background:#003da5;color:#fff;
+grid-column:span 2}
+.popStat b{color:#facc15;font-size:44px}
+table{width:100%;border-collapse:collapse;
+font-size:14px}
+th,td{border:1px solid #ccc;padding:8px 5px}
+th{color:#fff;background:#003da5}
+.scroll{overflow-x:auto}
+.listRow{display:flex;
+justify-content:space-between;gap:10px;
+border-bottom:1px solid #ddd;
+padding:12px 2px;text-align:left}
+.listRow button{width:auto;padding:9px 12px;
+font-size:14px}
+.leaveItem,.parentItem{background:#f7f7f7;
+border-left:6px solid #0f766e;
+text-align:left;padding:12px;margin:10px 0;
+border-radius:8px}
+.footer{max-width:700px;margin:16px auto;
+padding:18px;background:#111827;color:#fff;
+border-radius:16px}
+.footer b{color:#facc15;font-size:21px}
+.approveBtns{display:grid;
+grid-template-columns:1fr 1fr;gap:8px}
+.smsBox{background:#fff3cd;
+border:2px dashed #f59e0b;border-radius:12px;
+padding:14px;text-align:left}
+</style>
+<div id="loginScreen">
+<div class="hero">
+<div class="logo">🎓</div>
+<h1>AISAIK SECONDARY SCHOOL</h1>
+<p><i><b>STRIVE FOR EXCELLENCE</b></i></p>
+</div>
+<div class="card">
+<h2>🔐 PERSONAL LOGIN</h2>
+<select id="loginRole">
+<option value="guard">Guard</option>
+<option value="deputy">Deputy</option>
+<option value="principal">Principal</option>
+<option value="developer">Developer</option>
+</select>
+<input id="loginPin" type="password"
+inputmode="numeric"
+placeholder="Your Personal Password">
+<button class="b-blue"
+onclick="doLogin()">LOGIN</button>
+<p id="loginMsg"
+style="color:red;font-weight:bold"></p>
+<p><b>Powered by KELVIN TECH</b></p>
+</div>
+</div><div id="setPassScreen" class="hidden">
+<div class="hero" style="background:#7c3aed">
+<div class="logo">🔐</div>
+<h1>CREATE PERSONAL PASSWORD</h1>
+</div>
+<div class="card">
+<h2 id="setPassTitle"></h2>
+<p>Choose <b>6 digits</b> only you know.</p>
+<input id="newPass1" type="password"
+inputmode="numeric" maxlength="6"
+placeholder="New 6-digit">
+<input id="newPass2" type="password"
+inputmode="numeric" maxlength="6"
+placeholder="Repeat">
+<button class="b-purple"
+onclick="setPersonalPassword()">
+SAVE MY PASSWORD
+</button>
+<p id="setPassMsg"
+style="color:red;font-weight:bold"></p>
+</div>
+</div>
+<div id="mainApp" class="hidden">
+<div class="hero">
+<button class="logout"
+onclick="doLogout()">Logout</button>
+<div class="logo">🎓</div>
+<h1 id="schoolName">
+AISAIK SECONDARY SCHOOL
+</h1>
+<p><i><b>STRIVE FOR EXCELLENCE</b></i></p>
+<p id="homeTitle" style="font-weight:bold"></p>
+<span class="roleBadge" id="whoLabel"></span>
+<br>
+<span id="onlineBadge" class="badge"></span>
+<span id="dayBadge" class="badge"></span>
+<span id="modeBadge" class="badge"></span>
+</div>
+<p id="rulesLine" style="font-weight:bold"></p>
+<div class="tabs">
+<button class="b-blue"
+onclick="showTab('stu')">👨‍🎓<br>STUDENTS</button>
+<button class="b-orange"
+onclick="showTab('staff')">👩‍🏫<br>TEACHERS</button>
+<button class="b-green"
+onclick="showTab('vis')">👋<br>VISITORS</button>
+<button class="b-purple"
+onclick="showTab('dep')">🎓<br>DEPUTY</button>
+<button class="b-black"
+onclick="showTab('dev')">👨‍💻<br>KELVIN</button>
+</div><div id="tab-stu">
+<div class="card">
+<label>
+<input type="checkbox" id="sendSms"
+checked style="width:auto"> Send SMS
+</label>
+<h2>SCAN STUDENT</h2>
+<input id="scanAdm" inputmode="numeric"
+placeholder="Card No e.g 1001"
+style="border:3px solid #003da5;font-size:22px">
+<textarea id="scanReason"
+placeholder="REASON LATE / EARLY / EXEAT">
+</textarea>
+<div style="background:#f3e8ff;padding:12px;
+border-radius:12px">
+<b>BOARDER LEAVE OUT</b>
+<input id="expDate" type="date">
+<input id="expTime" type="time">
+</div>
+<button class="b-blue"
+style="font-size:24px;padding:20px"
+onclick="scanStudent()">SCAN</button>
+<div id="scanMsg" class="bigMsg"></div>
+<div id="smsBox" class="smsBox hidden"></div>
+</div>
+<div class="card">
+<h2>📞 PARENT CALL APPROVED</h2>
+<p>Guard: already approved by Deputy.</p>
+<div id="parentCallGuard"></div>
+</div>
+<div class="stats">
+<div class="stat popStat">
+<b id="stPop">0</b>TOTAL POPULATION</div>
+<div class="stat"><b id="stDayIn">0</b>
+Day Inside</div>
+<div class="stat"><b id="stBoardIn">0</b>
+Boarders Inside</div>
+<div class="stat"><b id="stLeave">0</b>
+Leave Out</div>
+<div class="stat"><b id="stLate">0</b>Late</div>
+<div class="stat"><b id="stAbsent">0</b>
+Day Absent</div>
+<div class="stat"><b id="stSms">0</b>
+SMS Sent</div>
+</div>
+<div class="card"><div id="gradeCounts"></div></div>
+<div class="card">
+<h2>📋 LEAVE OUT SHEET</h2>
+<div id="leaveSheet"></div>
+</div>
+</div><div id="tab-stu2">
+<div class="card">
+<h2>STUDENTS (<span id="stuTotal"></span>)</h2>
+<div id="stuList"></div>
+</div>
+<div class="card">
+<h2>PRINT - SEPARATE ONLY</h2>
+<button class="b-blue"
+onclick="printPopulation()">
+🖨️ POPULATION ONLY</button>
+<button class="b-red" onclick="printLate()">
+🖨️ LATE ONLY</button>
+<button class="b-orange" onclick="printEarly()">
+🖨️ EARLY LEAVE ONLY</button>
+<button class="b-black" onclick="printAbsent()">
+🖨️ ABSENT ONLY</button>
+<button class="b-teal"
+onclick="printParentCalls()">
+🖨️ PARENT CALLS ONLY</button>
+<button class="b-green"
+onclick="printDash('vis')">
+🖨️ VISITORS ONLY</button>
+<button class="b-green"
+onclick="whatsReport()">📲 WHATSAPP</button>
+<div class="scroll"><table>
+<tr><th>Card</th><th>Name</th><th>Type</th>
+<th>Grade</th><th>Status</th></tr>
+<tbody id="stuTable"></tbody>
+</table></div>
+</div>
+<div class="card">
+<h2>🔐 MY PERSONAL PASSWORD</h2>
+<div class="myPassBox"></div>
+</div>
+<div class="card">
+<h2>SMS LOG</h2><div id="smsLog"></div>
+</div>
+</div><div id="tab-staff" class="hidden">
+<div class="card">
+<h2>👩‍🏫 TEACHERS</h2>
+<p id="teacherRule"></p>
+<input id="scanTea"
+placeholder="Teacher No e.g T001">
+<textarea id="teaReason"
+placeholder="REASON LATE / EARLY"></textarea>
+<button class="b-orange" style="font-size:22px"
+onclick="scanTeacher()">SCAN TEACHER</button>
+<div id="teaMsg" class="bigMsg"></div>
+</div>
+<div class="card">
+<h2>🟢 AVAILABLE FOR CONSULTATION</h2>
+<select id="consultFilter" onchange="render()">
+<option value="">All Departments</option>
+<option>Languages</option>
+<option>Mathematics</option>
+<option>Sciences</option>
+<option>Humanities</option>
+<option>Technical & Creative</option>
+</select>
+<div id="consultList"></div>
+<button class="b-green"
+onclick="printConsult()">
+🖨️ PRINT AVAILABLE</button>
+</div>
+<div class="card">
+<select id="deptFilter" onchange="render()">
+<option value="">All Departments</option>
+<option>Languages</option>
+<option>Mathematics</option>
+<option>Sciences</option>
+<option>Humanities</option>
+<option>Technical & Creative</option>
+</select>
+<div id="deptCounts"></div>
+<div id="staffList"></div>
+<div class="scroll"><table>
+<tr><th>No</th><th>Name</th>
+<th>Department</th><th>Status</th></tr>
+<tbody id="staffTable"></tbody>
+</table></div>
+<button class="b-orange"
+onclick="printDash('staff')">
+🖨️ PRINT TEACHERS ONLY</button>
+</div>
+</div><div id="tab-vis" class="hidden">
+<div class="card">
+<h2>👋 VISITORS</h2>
+<p id="visRule"></p>
+<h3 id="visCounts"></h3>
+<input id="vName" placeholder="Visitor Name">
+<input id="vPhone" placeholder="Phone">
+<input id="vId" placeholder="ID No">
+<select id="vToSee">
+<option value="">To See...</option>
+<option>Principal</option>
+<option>Deputy</option>
+<option>Student</option>
+<option>Teacher</option>
+<option>Bursar</option>
+<option>Office</option>
+</select>
+<input id="vPurpose" placeholder="Purpose">
+<button class="b-green" onclick="visitorIn()">
+VISITOR IN</button>
+<div id="visMsg" class="bigMsg"></div>
+</div>
+<div class="card">
+<h2>INSIDE / WAITING</h2>
+<div id="visInside"></div>
+<div class="scroll"><table>
+<tr><th>Name</th><th>To See</th><th>In</th>
+<th>Out</th><th>Status</th></tr>
+<tbody id="visTable"></tbody>
+</table></div>
+<button class="b-green"
+onclick="printDash('vis')">
+🖨️ PRINT VISITORS ONLY</button>
+</div>
+</div><div id="tab-dep" class="hidden">
+<div class="stats">
+<div class="stat popStat">
+<b id="popTotal">0</b>TOTAL POPULATION</div>
+<div class="stat"><b id="popDay">0</b>
+Day Scholars</div>
+<div class="stat"><b id="popBoard">0</b>
+Boarders</div>
+<div class="stat"><b id="popPresent">0</b>
+Present</div>
+<div class="stat"><b id="popAbsent">0</b>
+Day Absent</div>
+<div class="stat"><b id="popLeave">0</b>
+Leave Out</div>
+<div class="stat"><b id="popPend">0</b>
+Pending</div>
+<div class="stat"><b id="bTotal">0</b>
+Boarders Total</div>
+</div>
+<div class="card">
+<h2>🏫 SCHOOL POPULATION</h2>
+<p id="popSummary" style="font-weight:bold"></p>
+<div class="scroll"><table>
+<tr><th>Grade</th><th>Total</th><th>Day</th>
+<th>Boarders</th><th>Present</th>
+<th>Absent</th><th>Late</th></tr>
+<tbody id="popTable"></tbody>
+</table></div>
+<button class="b-blue"
+onclick="printPopulation()">
+🖨️ PRINT POPULATION ONLY</button>
+</div>
+<div class="card">
+<h2>🛏️ BOARDERS REGISTER</h2>
+<div class="stats">
+<div class="stat"><b id="bInside">0</b>Inside</div>
+<div class="stat"><b id="bOut">0</b>Leave Out</div>
+<div class="stat"><b id="bOver">0</b>Overdue</div>
+</div>
+<div id="boarderGradeCounts"></div>
+<select id="boarderFilter" onchange="render()">
+<option value="">All Boarders</option>
+<option value="inside">Inside Only</option>
+<option value="out">Leave Out Only</option>
+<option value="overdue">Overdue Only</option>
+<option>Grade 10</option>
+<option>Grade 11</option>
+<option>Grade 12</option>
+</select>
+<div class="scroll"><table>
+<tr><th>Card</th><th>Name</th><th>Grade</th>
+<th>Status</th><th>Return By</th></tr>
+<tbody id="boarderTable"></tbody>
+</table></div>
+<button class="b-purple"
+onclick="printBoarders()">
+🖨️ PRINT BOARDERS ONLY</button>
+</div>
+</div><div id="tab-dep2" class="hidden">
+<div class="card">
+<h2>🎓 DEPUTY ADMIN</h2>
+<p id="adminCounts"></p>
+<input id="dutyTeacher"
+placeholder="Duty Teacher Name">
+<button class="b-purple" onclick="saveDuty()">
+SAVE DUTY TEACHER</button>
+<button class="b-black" onclick="toggleDay()">
+🔒 CLOSE / OPEN DAY</button>
+<h3>ADD STUDENT</h3>
+<input id="aAdm" placeholder="Card No e.g 1005">
+<input id="aName" placeholder="Student Name">
+<select id="aGrade">
+<option>Grade 10</option>
+<option>Grade 11</option>
+<option>Grade 12</option>
+</select>
+<select id="aType">
+<option>Day</option><option>Boarder</option>
+</select>
+<input id="aParent" placeholder="Parent Phone">
+<button class="b-blue" onclick="addStudent()">
+ADD STUDENT</button>
+<h3>ADD TEACHER</h3>
+<input id="aTid" placeholder="Teacher No T004">
+<input id="aTname" placeholder="Teacher Name">
+<input id="aSubject"
+placeholder="Subjects e.g Biology">
+<input id="aDept" placeholder="Department">
+<button class="b-orange" onclick="addTeacher()">
+ADD TEACHER</button>
+<button class="b-red" onclick="resetDay()">
+⚠️ RESET TODAY</button>
+</div>
+<div class="card">
+<h2>📞 PARENT CALL - DEPUTY APPROVE</h2>
+<input id="pcAdm" inputmode="numeric"
+placeholder="Card No e.g 1001">
+<input id="pcParent" placeholder="Parent Name">
+<input id="pcPhone" placeholder="Parent Phone">
+<select id="pcType">
+<option>Early Leave</option>
+<option>Late Arrival</option>
+<option>Absent Today</option>
+<option>Boarder Leave Out</option>
+<option>Other</option>
+</select>
+<textarea id="pcReason"
+placeholder="REASON"></textarea>
+<button class="b-teal"
+onclick="addParentCall()">
+✅ APPROVE PARENT CALL</button>
+<div id="pcMsg" class="bigMsg"></div>
+<div id="parentCallList"></div>
+<button class="b-teal"
+onclick="printParentCalls()">
+🖨️ PRINT PARENT CALLS ONLY</button>
+</div>
+<div class="card">
+<h2>🔔 GATE APPROVALS</h2>
+<div id="approvalList"></div>
+</div>
+</div><div id="tab-dev" class="hidden">
+<div class="hero" style="background:#111827">
+<div class="logo">👨‍💻</div>
+<h2>KELVIN TECH CONTROL</h2>
+</div>
+<div class="stats">
+<div class="stat popStat">
+<b id="devPop">0</b>TOTAL POPULATION</div>
+<div class="stat"><b id="devTea">0</b>
+Teachers</div>
+<div class="stat"><b id="devIn">0</b>
+Inside Now</div>
+</div>
+<div class="card">
+<h2>⚙️ SYSTEM</h2>
+<p id="devCounts"></p>
+<p id="syncInfo"></p>
+<input id="schoolNameIn"
+placeholder="School Name">
+<button class="b-blue" onclick="saveSchool()">
+SAVE SCHOOL NAME</button>
+<button class="b-red"
+onclick="resetPass('guard')">
+RESET GUARD PASSWORD</button>
+<button class="b-red"
+onclick="resetPass('deputy')">
+RESET DEPUTY PASSWORD</button>
+<button class="b-red"
+onclick="resetPass('principal')">
+RESET PRINCIPAL PASSWORD</button>
+<h3>PASSWORD STATUS</h3>
+<div id="passStatus"></div>
+</div>
+<div class="card">
+<h2>🔔 GATE APPROVALS</h2>
+<div id="devApprovals"></div>
+</div>
+<div class="card">
+<h2>🔐 MY PERSONAL PASSWORD</h2>
+<div class="myPassBox"></div>
+</div>
+<div class="card">
+<h2>DAY CLOSE CHECK</h2>
+<p id="closeCheck"></p>
+<button class="b-black" onclick="toggleDay()">
+CLOSE / OPEN DAY</button>
+</div>
+<div class="card">
+<h2>SMS LOG</h2><div id="devSmsLog"></div>
+</div>
+</div>
+<div class="footer">
+<div class="logo">🎓</div>
+<b>KELVIN TECH</b><br>
+School Gate System<br>
+<i>Strive For Excellence</i>
+</div>
+</div><script>
+let schoolName=localStorage.getItem('kt2_school')
+||'AISAIK SECONDARY SCHOOL';
+let dutyTeacher=localStorage.getItem('kt2_duty')||'';
+let dayClosed=localStorage.getItem('kt2_closed')==='1';
+let myRole=sessionStorage.getItem('kt2_role')||'';
+let pendingRole='';
+function defUsers(){return{
+guard:{pass:'111111',temp:true},
+deputy:{pass:'222222',temp:true},
+principal:{pass:'333333',temp:true},
+developer:{pass:'999999',temp:true}}}
+let users=JSON.parse(localStorage.getItem(
+'kt2_users')||'null')||defUsers();
+let students=JSON.parse(localStorage.getItem(
+'kt2_students')||'null')||[
+{adm:'1001',name:'John Kamau',grade:'Grade 12',
+type:'Day',parent:'0712345678'},
+{adm:'1002',name:'Mary Achieng',grade:'Grade 11',
+type:'Boarder',parent:'0722345678'},
+{adm:'1003',name:'Peter Otieno',grade:'Grade 10',
+type:'Day',parent:'0732345678'},
+{adm:'1004',name:'Grace Wanjiru',grade:'Grade 12',
+type:'Boarder',parent:'0742345678'}];
+let staff=JSON.parse(localStorage.getItem(
+'kt2_staff')||'null')||[
+{id:'T001',name:'Mr Kelvin',
+subject:'Mathematics',dept:'Mathematics'},
+{id:'T002',name:'Mrs Amina',
+subject:'English',dept:'Languages'},
+{id:'T003',name:'Mr Brian',
+subject:'Biology',dept:'Sciences'}];
+let stuDay=JSON.parse(localStorage.getItem(
+'kt2_stuDay')||'{}');
+let staffDay=JSON.parse(localStorage.getItem(
+'kt2_staffDay')||'{}');
+let visitors=JSON.parse(localStorage.getItem(
+'kt2_visitors')||'[]');
+let approvals=JSON.parse(localStorage.getItem(
+'kt2_approvals')||'[]');
+let parentCalls=JSON.parse(localStorage.getItem(
+'kt2_parentCalls')||'[]');
+let smsLog=JSON.parse(localStorage.getItem(
+'kt2_sms')||'[]');function save(){
+localStorage.setItem('kt2_users',
+JSON.stringify(users));
+localStorage.setItem('kt2_students',
+JSON.stringify(students));
+localStorage.setItem('kt2_staff',
+JSON.stringify(staff));
+localStorage.setItem('kt2_stuDay',
+JSON.stringify(stuDay));
+localStorage.setItem('kt2_staffDay',
+JSON.stringify(staffDay));
+localStorage.setItem('kt2_visitors',
+JSON.stringify(visitors));
+localStorage.setItem('kt2_approvals',
+JSON.stringify(approvals));
+localStorage.setItem('kt2_parentCalls',
+JSON.stringify(parentCalls));
+localStorage.setItem('kt2_sms',
+JSON.stringify(smsLog));
+localStorage.setItem('kt2_school',schoolName);
+localStorage.setItem('kt2_duty',dutyTeacher);
+localStorage.setItem('kt2_closed',
+dayClosed?'1':'0');}
+function $(id){return document.getElementById(id)}
+function nowT(){return new Date()
+.toLocaleTimeString([],{hour:'2-digit',
+minute:'2-digit'})}
+function dow(){return new Date().getDay()}
+function isWeekend(){return dow()===0||dow()===6}
+function mins(){let d=new Date();
+return d.getHours()*60+d.getMinutes()}
+function isBoarderOut(s){
+return s.type==='Boarder'&&stuDay[s.adm]&&
+stuDay[s.adm].out&&!stuDay[s.adm].returned}
+function teacherDeptText(s){
+return (s.dept||'')+' '+(s.subject||'')}
+function inDept(s,df){if(!df)return true;
+return teacherDeptText(s).toLowerCase()
+.includes(df.toLowerCase().split(' ')[0])}
+function doLogin(){
+let r=$('loginRole').value;
+let p=$('loginPin').value.trim();
+if(!users[r]||users[r].pass!==p){
+$('loginMsg').textContent='Wrong password';
+return}
+if(users[r].temp){pendingRole=r;
+$('loginScreen').classList.add('hidden');
+$('setPassScreen').classList.remove('hidden');
+$('setPassTitle').textContent=
+r.toUpperCase()+' create password';return}
+myRole=r;sessionStorage.setItem('kt2_role',r);
+applyRole();}
+function setPersonalPassword(){
+let a=$('newPass1').value.trim();
+let b=$('newPass2').value.trim();
+if(a.length!==6||isNaN(a)){
+$('setPassMsg').textContent='Must be 6 digits';
+return}
+if(a!==b){$('setPassMsg').textContent=
+'Passwords do not match';return}
+users[pendingRole]={pass:a,temp:false};
+save();myRole=pendingRole;
+sessionStorage.setItem('kt2_role',myRole);
+applyRole();}
+function doLogout(){myRole='';
+sessionStorage.removeItem('kt2_role');
+$('mainApp').classList.add('hidden');
+$('loginScreen').classList.remove('hidden');
+$('loginPin').value='';}function applyRole(){
+$('loginScreen').classList.add('hidden');
+$('setPassScreen').classList.add('hidden');
+$('mainApp').classList.remove('hidden');
+$('whoLabel').textContent=myRole.toUpperCase();
+$('homeTitle').textContent=
+myRole==='guard'?'GATE':
+myRole==='deputy'?'DEPUTY':
+myRole==='principal'?'PRINCIPAL':'KELVIN TECH';
+document.querySelectorAll('.myPassBox')
+.forEach(x=>x.innerHTML=
+'<input type="password" inputmode="numeric" '+
+'maxlength="6" placeholder="New 6-digit" '+
+'class="myNewPass">'+
+'<button class="b-purple" '+
+'onclick="changeMyPass(this)">'+
+'CHANGE MY PASSWORD</button>');
+showTab(myRole==='developer'?'dev':
+myRole==='deputy'||myRole==='principal'?
+'dep':'stu');render();}
+function changeMyPass(btn){
+let v=btn.parentElement.querySelector(
+'.myNewPass').value.trim();
+if(v.length!==6||isNaN(v)){
+alert('Must be 6 digits');return}
+users[myRole]={pass:v,temp:false};
+save();alert('Password changed');render();}
+function resetPass(r){users[r]=defUsers()[r];
+save();alert(r+' reset');render();}
+function showTab(t){
+['stu','stu2','staff','vis','dep','dep2','dev']
+.forEach(x=>$('tab-'+x).classList.add('hidden'));
+if(t==='stu'){$('tab-stu')
+.classList.remove('hidden');
+$('tab-stu2').classList.remove('hidden');}
+else if(t==='dep'){$('tab-dep')
+.classList.remove('hidden');
+$('tab-dep2').classList.remove('hidden');}
+else $('tab-'+t).classList.remove('hidden');
+window.scrollTo(0,0);}
+function saveDuty(){
+dutyTeacher=$('dutyTeacher').value.trim();
+save();alert('Duty saved');render();}
+function saveSchool(){
+let v=$('schoolNameIn').value.trim();
+if(v)schoolName=v;save();render();}
+function toggleDay(){dayClosed=!dayClosed;
+save();render();
+alert(dayClosed?'Day CLOSED':'Day OPEN');}
+function resetDay(){
+if(!confirm('Reset today?'))return;
+stuDay={};staffDay={};visitors=[];
+approvals=[];parentCalls=[];dayClosed=false;
+save();render();}
+function addStudent(){
+let adm=$('aAdm').value.trim();
+let name=$('aName').value.trim();
+if(!adm||!name){alert('Card and name');return}
+if(students.find(s=>s.adm===adm)){
+alert('Card exists');return}
+students.push({adm:adm,name:name,
+grade:$('aGrade').value,type:$('aType').value,
+parent:$('aParent').value.trim()});
+save();render();alert('Student added');}
+function addTeacher(){
+let id=$('aTid').value.trim().toUpperCase();
+let name=$('aTname').value.trim();
+if(!id||!name){alert('No and name');return}
+staff.push({id:id,name:name,
+subject:$('aSubject').value.trim(),
+dept:$('aDept').value.trim()});
+save();render();alert('Teacher added');}function sendSMS(to,msg){
+if(!$('sendSms').checked)return;
+smsLog.unshift({to:to,msg:msg,time:nowT()});
+let b=$('smsBox');b.classList.remove('hidden');
+b.innerHTML='<b>SMS to '+to+'</b><br>'+msg;
+save();}
+function parentCallFor(adm){
+return parentCalls.find(p=>p.adm===adm&&
+p.status==='APPROVED')}
+function askApproval(type,who,reason,extra){
+approvals.unshift(Object.assign({type:type,
+who:who,reason:reason||'',status:'PENDING',
+time:nowT()},extra||{}));save();render();}
+function scanStudent(){
+let adm=$('scanAdm').value.trim();
+let reason=$('scanReason').value.trim();
+let s=students.find(x=>x.adm===adm);
+let msg=$('scanMsg');
+if(!s){msg.textContent='❌ CARD NOT FOUND';
+msg.style.color='red';return}
+if(dayClosed){msg.textContent='🔒 DAY CLOSED';
+msg.style.color='red';return}
+let r=stuDay[adm]||{};let pc=parentCallFor(adm);
+if(s.type==='Boarder'){
+if(isBoarderOut(s)){r.returned=true;r.out=false;
+r.status='Returned';r.inTime=nowT();
+stuDay[adm]=r;save();
+msg.textContent='✅ '+s.name+' RETURNED';
+msg.style.color='green';
+sendSMS(s.parent,s.name+' returned '+nowT());
+render();return}
+if(!reason){msg.textContent='⚠️ WRITE REASON';
+msg.style.color='orange';return}
+let d=$('expDate').value;let t=$('expTime').value;
+if(!d||!t){msg.textContent='⚠️ SET RETURN';
+msg.style.color='orange';return}
+if(!pc&&myRole==='guard'){
+askApproval('BOARDER LEAVE OUT',
+s.name+' '+adm,reason,{adm:adm,expDate:d,expTime:t});
+msg.textContent='⏳ WAITING DEPUTY';
+msg.style.color='orange';return}
+r.out=true;r.returned=false;r.status='Leave Out';
+r.reason=reason;r.outTime=nowT();
+r.expDateTime=d+'T'+t;r.expLabel=d+' '+t;
+stuDay[adm]=r;save();
+msg.textContent='✅ LEAVE OUT '+s.name;
+msg.style.color='green';
+sendSMS(s.parent,s.name+' leave out return '+
+r.expLabel);render();return;}
+if(!r.in){
+let limit=isWeekend()?420:
+(s.grade==='Grade 12'?360:390);
+let late=mins()>limit;
+if(late&&!reason&&!pc){
+msg.textContent='⚠️ LATE - WRITE REASON';
+msg.style.color='orange';return}
+r.in=true;r.inTime=nowT();
+r.status=late?'LATE':'PRESENT';
+r.reason=reason||(pc?pc.reason:'');
+stuDay[adm]=r;save();
+msg.textContent=(late?'🟠 LATE ':'✅ IN ')+s.name;
+msg.style.color=late?'orange':'green';
+sendSMS(s.parent,s.name+' arrived '+nowT());
+render();return;}
+if(r.in&&!r.out){
+let early=mins()<(dow()===0?930:990);
+if(early&&!reason&&!pc){
+msg.textContent='⚠️ EARLY - WRITE REASON';
+msg.style.color='orange';return}
+if(early&&!pc&&myRole==='guard'){
+askApproval('EARLY LEAVE',s.name+' '+adm,
+reason,{adm:adm});
+msg.textContent='⏳ WAITING DEPUTY';
+msg.style.color='orange';return}
+r.out=true;r.outTime=nowT();
+r.status=early?'EARLY LEAVE':'OUT';
+r.reason=reason||(pc?pc.reason:'');
+stuDay[adm]=r;save();
+msg.textContent='✅ OUT '+s.name+
+(pc?' PARENT CALL':'');msg.style.color='green';
+sendSMS(s.parent,s.name+' left '+nowT());
+render();return;}
+msg.textContent='ℹ️ ALREADY OUT '+s.name;}function scanStaff(){
+let id=$('staffId').value.trim().toUpperCase();
+let reason=$('staffReason').value.trim();
+let s=staff.find(x=>x.id===id);
+let msg=$('staffMsg');
+if(!s){msg.textContent='❌ NOT FOUND';
+msg.style.color='red';return}
+if(dayClosed){msg.textContent='🔒 DAY CLOSED';
+msg.style.color='red';return}
+let r=staffDay[id]||{};
+if(!r.in){let late=mins()>430;
+if(late&&!reason){msg.textContent=
+'⚠️ LATE - WRITE REASON';
+msg.style.color='orange';return}
+r.in=true;r.inTime=nowT();
+r.status=late?'LATE':'PRESENT';r.reason=reason;
+staffDay[id]=r;save();
+msg.textContent=(late?'🟠 LATE ':'✅ IN ')+s.name;
+msg.style.color=late?'orange':'green';
+render();return;}
+if(r.in&&!r.out){
+let early=mins()<990;
+if(early&&!reason){msg.textContent=
+'⚠️ EARLY - WRITE REASON';
+msg.style.color='orange';return}
+if(early&&myRole==='guard'){
+askApproval('STAFF EARLY',s.name+' '+id,
+reason,{staffId:id});
+msg.textContent='⏳ WAITING DEPUTY';
+msg.style.color='orange';return}
+r.out=true;r.outTime=nowT();
+r.status=early?'EARLY LEAVE':'OUT';
+r.reason=reason;staffDay[id]=r;save();
+msg.textContent='✅ OUT '+s.name;
+msg.style.color='green';render();return;}
+msg.textContent='ℹ️ ALREADY OUT '+s.name;}
+function addVisitor(){
+let name=$('vName').value.trim();
+if(!name){alert('Visitor name');return}
+visitors.unshift({name:name,
+phone:$('vPhone').value.trim(),
+from:$('vFrom').value.trim(),
+see:$('vSee').value.trim(),
+purpose:$('vPurpose').value.trim(),
+inTime:nowT(),out:false});
+save();render();alert('Visitor IN');}
+function visitorOut(i){
+visitors[i].out=true;
+visitors[i].outTime=nowT();save();render();}
+function addParentCall(){
+let adm=$('pcAdm').value.trim();
+let s=students.find(x=>x.adm===adm);
+if(!s){$('pcMsg').textContent='❌ NOT FOUND';
+return}
+parentCalls.unshift({adm:adm,name:s.name,
+grade:s.grade,parent:$('pcParent').value.trim(),
+phone:$('pcPhone').value.trim(),
+type:$('pcType').value,
+reason:$('pcReason').value.trim(),
+status:'APPROVED',time:nowT(),by:myRole});
+save();$('pcMsg').textContent=
+'✅ APPROVED '+s.name;
+$('pcMsg').style.color='green';
+sendSMS(s.parent,'Parent call approved '+s.name);
+render();}
+function approve(i,ok){
+let a=approvals[i];a.status=ok?'APPROVED':'DENIED';
+if(ok&&a.adm){
+let s=students.find(x=>x.adm===a.adm);
+let r=stuDay[a.adm]||{};
+if(a.type==='BOARDER LEAVE OUT'){
+r.out=true;r.returned=false;r.status='Leave Out';
+r.reason=a.reason;r.outTime=nowT();
+r.expDateTime=a.expDate+'T'+a.expTime;
+r.expLabel=a.expDate+' '+a.expTime;}
+else{r.out=true;r.outTime=nowT();
+r.status='EARLY LEAVE';r.reason=a.reason;}
+stuDay[a.adm]=r;
+if(s)sendSMS(s.parent,s.name+' '+a.status);}
+if(ok&&a.staffId){let r=staffDay[a.staffId]||{};
+r.out=true;r.outTime=nowT();
+r.status='EARLY LEAVE';r.reason=a.reason;
+staffDay[a.staffId]=r;}
+save();render();}function rowStu(s){let r=stuDay[s.adm]||{};
+let st=isBoarderOut(s)?'LEAVE OUT':
+r.status||'ABSENT';
+let over=isBoarderOut(s)&&r.expDateTime&&
+new Date()>new Date(r.expDateTime);
+return '<tr><td>'+s.adm+'</td><td>'+s.name+
+'</td><td>'+s.grade+'</td><td>'+s.type+
+'</td><td class="'+(over?'overdue':'')+'">'+
+st+(over?' ⚠️ OVERDUE':'')+'</td><td>'+
+(r.inTime||'-')+'</td><td>'+(r.outTime||'-')+
+'</td><td>'+(r.expLabel||'-')+'</td><td>'+
+(r.reason||'-')+'</td></tr>';}
+function render(){
+document.querySelectorAll('.schoolTitle')
+.forEach(x=>x.textContent=schoolName);
+$('dateLine').textContent=
+new Date().toDateString()+' '+nowT();
+$('dutyLine').textContent=dutyTeacher?
+'Duty: '+dutyTeacher:'';
+$('dayBadge').textContent=dayClosed?
+'🔒 DAY CLOSED':'🟢 DAY OPEN';
+$('dayBadge').style.background=
+dayClosed?'#dc2626':'#16a34a';
+let present=students.filter(s=>
+stuDay[s.adm]&&stuDay[s.adm].in).length;
+let absent=students.length-present-
+students.filter(isBoarderOut).length;
+let inside=students.filter(s=>stuDay[s.adm]&&
+stuDay[s.adm].in&&!stuDay[s.adm].out).length;
+let tIn=staff.filter(s=>staffDay[s.id]&&
+staffDay[s.id].in).length;
+$('statPop').textContent=students.length;
+$('statPres').textContent=present;
+$('statAbs').textContent=Math.max(absent,0);
+$('statIn').textContent=inside;
+$('statTea').textContent=tIn+'/'+staff.length;
+$('devPop').textContent=students.length;
+$('devTea').textContent=staff.length;
+$('devIn').textContent=inside;
+let counts='Students '+students.length+
+' | Teachers '+staff.length+
+' | Present '+present+' | Inside '+inside;
+$('adminCounts').textContent=counts;
+$('devCounts').textContent=counts;
+$('syncInfo').textContent='Role: '+myRole+
+' | Saved on this phone';
+$('passStatus').innerHTML=
+Object.keys(users).map(r=>'<p>'+r+': '+
+(users[r].temp?'TEMP - not set':'PERSONAL SET')+
+'</p>').join('');
+let df=$('deptFilter').value;
+let q=($('searchBox').value||'').toLowerCase();
+$('studentList').innerHTML=
+'<table><tr><th>Card</th><th>Name</th>'+
+'<th>Grade</th><th>Type</th><th>Status</th>'+
+'<th>In</th><th>Out</th><th>Return</th>'+
+'<th>Reason</th></tr>'+
+students.filter(s=>(s.name+' '+s.adm)
+.toLowerCase().includes(q)).map(rowStu)
+.join('')+'</table>';
+$('staffList').innerHTML='<table><tr><th>No</th>'+
+'<th>Name</th><th>Subject</th><th>Dept</th>'+
+'<th>Status</th><th>In</th><th>Out</th></tr>'+
+staff.filter(s=>inDept(s,df)).map(s=>{
+let r=staffDay[s.id]||{};
+return '<tr><td>'+s.id+'</td><td>'+s.name+
+'</td><td>'+(s.subject||'')+'</td><td>'+
+(s.dept||'')+'</td><td>'+(r.status||'ABSENT')+
+'</td><td>'+(r.inTime||'-')+'</td><td>'+
+(r.outTime||'-')+'</td></tr>';}).join('')+
+'</table>';
+$('visitorList').innerHTML=visitors.map((v,i)=>
+'<div class="item"><b>'+v.name+'</b> '+
+(v.out?'OUT '+v.outTime:'IN '+v.inTime)+
+'<br>'+v.phone+' | '+v.from+'<br>See: '+
+v.see+'<br>'+v.purpose+
+(v.out?'':'<button class="b-red" '+
+'onclick="visitorOut('+i+')">OUT</button>')+
+'</div>').join('')||'<p>No visitors</p>';
+let pcHtml=parentCalls.map(p=>
+'<div class="item"><b>'+p.name+' '+p.adm+
+'</b> '+p.type+'<br>'+p.parent+' '+p.phone+
+'<br>'+p.reason+'<br>'+p.time+' by '+p.by+
+'</div>').join('')||'<p>No parent calls</p>';
+$('parentCallList').innerHTML=pcHtml;
+let apHtml=approvals.map((a,i)=>
+'<div class="item"><b>'+a.type+'</b> '+a.who+
+'<br>'+a.reason+'<br>'+a.time+' '+a.status+
+(a.status==='PENDING'?
+'<button class="b-green" onclick="approve('+
+i+',true)">APPROVE</button>'+
+'<button class="b-red" onclick="approve('+
+i+',false)">DENY</button>':'')+'</div>')
+.join('')||'<p>No approvals</p>';
+$('approvalList').innerHTML=apHtml;
+$('devApprovals').innerHTML=apHtml;
+$('closeCheck').textContent=
+'Inside students: '+inside+
+' | Visitors in: '+
+visitors.filter(v=>!v.out).length;
+$('devSmsLog').innerHTML=smsLog.map(x=>
+'<div class="item">'+x.time+' '+x.to+
+'<br>'+x.msg+'</div>').join('')||'<p>No SMS</p>';
+}
+function printArea(title,html){
+let w=window.open('','_blank');
+w.document.write('<h1>'+schoolName+'</h1><h2>'+
+title+'</h2><p>'+new Date().toDateString()+
+' Duty: '+dutyTeacher+'</p>'+html);
+w.document.close();w.print();}
+function printStudents(){printArea('STUDENTS',
+$('studentList').innerHTML);}
+function printStaff(){printArea('STAFF',
+$('staffList').innerHTML);}
+function printVisitors(){printArea('VISITORS',
+$('visitorList').innerHTML);}
+function printParentCalls(){
+printArea('PARENT CALLS',
+$('parentCallList').innerHTML);}
+function printAll(){printArea('FULL REPORT',
+'<h3>Students</h3>'+$('studentList').innerHTML+
+'<h3>Staff</h3>'+$('staffList').innerHTML+
+'<h3>Visitors</h3>'+$('visitorList').innerHTML+
+'<h3>Parent Calls</h3>'+
+$('parentCallList').innerHTML);}
+if(myRole&&users[myRole]&&!users[myRole].temp)
+applyRole();else render();
+</script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script>
+firebase.initializeApp({
+apiKey:"AIzaSyCj_CmyOivgcMx9rKxIlxVLS9n5MTYOBcY",
+authDomain:"kelvin-tech-gate.firebaseapp.com",
+projectId:"kelvin-tech-gate",
+storageBucket:"kelvin-tech-gate.firebasestorage.app",
+messagingSenderId:"927706776660",
+appId:"1:927706776660:web:11b00b8d45a0d42c3c99c1"
+});
+const db=firebase.firestore();
+const gateDoc=db.collection("gate").doc("main");
+let myDevice=sessionStorage.getItem("dev")||Math.random().toString(36).slice(2);
+sessionStorage.setItem("dev",myDevice);
+let syncReady=false,pushTimer=null;
+function collectData(){let d={};for(let i=0;i<localStorage.length;i++){let k=localStorage.key(i);if(k!=="__syncUpdated")d[k]=localStorage.getItem(k);}return d;}
+function pushData(){if(!syncReady)return;clearTimeout(pushTimer);pushTimer=setTimeout(()=>{let t=Date.now();localStorage.setItem("__syncUpdated",t);gateDoc.set({data:collectData(),updated:t,device:myDevice}).catch(e=>console.log(e));},800);}
+const oldSet=localStorage.setItem.bind(localStorage);
+localStorage.setItem=function(k,v){oldSet(k,v);if(k!=="__syncUpdated")pushData();};
+const oldRemove=localStorage.removeItem.bind(localStorage);
+localStorage.removeItem=function(k){oldRemove(k);pushData();};
+gateDoc.onSnapshot(snap=>{
+let localT=+localStorage.getItem("__syncUpdated")||0;
+if(!snap.exists){syncReady=true;pushData();return;}
+let r=snap.data();
+if(r.device!==myDevice && r.updated>localT){
+Object.keys(collectData()).forEach(k=>{if(!(k in r.data))oldRemove(k);});
+Object.entries(r.data).forEach(([k,v])=>oldSet(k,v));
+oldSet("__syncUpdated",r.updated);
+location.reload();return;
+}
+syncReady=true;
+},e=>console.log(e));
+  </script>
+</body>
+</html>
