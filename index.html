@@ -1020,5 +1020,17 @@ location.reload();return;
 syncReady=true;
 },e=>console.log(e));
   </script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+const authEmails={developer:'kipngetichkelvin123@gmail.com',principal:'principalaisaik@gmail.com',deputy:'deputyaisaik@gmail.com',guard:'guardaisaik@gmail.com'};
+let syncStarted=false;
+function startSync(){if(syncStarted)return;syncStarted=true;gateDoc.onSnapshot(snap=>{let localT=+localStorage.getItem("__syncUpdated")||0;if(!snap.exists){syncReady=true;pushData();return}let r=snap.data();if(r.device!==myDevice&&r.updated>localT){Object.keys(collectData()).forEach(k=>{if(!(k in r.data))oldRemove(k)});Object.entries(r.data).forEach(([k,v])=>oldSet(k,v));oldSet("__syncUpdated",r.updated);location.reload();return}syncReady=true},e=>{syncStarted=false;console.log(e)})}
+window.doLogin=async function(){let r=$('loginRole').value;let p=$('loginPass').value.trim();if(!authEmails[r]||!p)return;$('loginMsg').textContent='Checking...';try{await firebase.auth().setPersistence(firebase.auth.Auth.Persistence.SESSION);await firebase.auth().signInWithEmailAndPassword(authEmails[r],p)}catch(e){$('loginMsg').textContent='Wrong password';return}$('loginMsg').textContent='';startSync();if(users[r]&&users[r].temp){pendingRole=r;$('loginScreen').style.display='none';$('setPassScreen').style.display='flex';return}myRole=r;sessionStorage.setItem('kt2_role',r);applyRole()};
+window.setPersonalPassword=async function(){let a=$('newPass1').value.trim(),b=$('newPass2').value.trim();if(a.length<6)return alert('Password must be at least 6 characters');if(a!==b)return alert('Passwords do not match');try{await firebase.auth().currentUser.updatePassword(a)}catch(e){return alert('Login again then retry')}users[pendingRole]={pass:a,temp:false};saveUsers();myRole=pendingRole;sessionStorage.setItem('kt2_role',myRole);applyRole();alert('Password set. Use it next login.')};
+window.changeMyPass=async function(){let a=$('cp1').value.trim(),b=$('cp2').value.trim();if(a.length<6)return alert('Password must be at least 6 characters');if(a!==b)return alert('Passwords do not match');try{await firebase.auth().currentUser.updatePassword(a)}catch(e){return alert('Logout, login again, then retry')}if(users[myRole])users[myRole].pass=a;saveUsers();closeModal('changePassModal');alert('Password changed')};
+window.resetPass=function(){alert('Reset passwords in Firebase Authentication, not here')};
+window.doLogout=function(){sessionStorage.removeItem('kt2_role');firebase.auth().signOut().finally(()=>location.reload())};
+firebase.auth().onAuthStateChanged(u=>{if(u&&sessionStorage.getItem('kt2_role'))startSync()});
+  </script>
 </body>
 </html>
