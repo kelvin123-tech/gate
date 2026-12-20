@@ -214,4 +214,20 @@ firebase.auth().signInAnonymously()
 })
 .catch(e=>{$('sync').textContent='⚠️ Auth: '+e.code;});
 </script>
+  <script>
+let myRole='';
+window.pickRole=function(r,b){myRole=r;document.querySelectorAll('.role').forEach(x=>x.classList.remove('sel'));b.classList.add('sel')};
+window.doLogin=function(){
+let pin=document.getElementById('pin').value.trim();
+let list=[];try{list=JSON.parse(localStorage.getItem('kt2_users'))||[]}catch(e){}
+if(!list.length)list=[{role:'guard',name:'Gate Guard',pin:'1234'},{role:'deputy',name:'Deputy',pin:'2222'},{role:'principal',name:'Principal',pin:'1111'},{role:'developer',name:'Developer',pin:'0000'}];
+let u=list.find(x=>String(x.role).toLowerCase()===myRole&&String(x.pin)===pin);
+if(!myRole)return alert('Select role');
+if(!u)return alert('Wrong PIN for '+myRole);
+document.getElementById('loginBox').style.display='none';
+document.getElementById('app').classList.remove('hidden');
+document.getElementById('who').textContent=u.name+' ('+myRole+')';
+if(window.renderAll)renderAll();
+};
+  </script>
 </body></html>
